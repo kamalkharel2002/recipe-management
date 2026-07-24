@@ -2,21 +2,33 @@
   <div class="flex flex-col gap-1">
     <label class="text-sm font-medium">Title</label>
     <input pInputText formControlName="title" />
+    @if (form.get('title')?.invalid && form.get('title')?.touched) {
+      <small class="text-red-500">Title is required.</small>
+    }
   </div>
 
   <div class="flex flex-col gap-1">
     <label class="text-sm font-medium">Description</label>
     <input pInputText formControlName="description" />
+    @if (form.get('description')?.invalid && form.get('description')?.touched) {
+      <small class="text-red-500">Description is required.</small>
+    }
   </div>
 
   <div class="flex gap-4">
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium">Cook time (minutes)</label>
       <p-inputNumber formControlName="cookTime" [min]="1" />
+      @if (form.get('cookTime')?.invalid && form.get('cookTime')?.touched) {
+        <small class="text-red-500">Enter a cook time of at least 1 minute.</small>
+      }
     </div>
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium">Servings</label>
       <p-inputNumber formControlName="servings" [min]="1" />
+      @if (form.get('servings')?.invalid && form.get('servings')?.touched) {
+        <small class="text-red-500">Enter at least 1 serving.</small>
+      }
     </div>
   </div>
 
@@ -24,19 +36,17 @@
   <app-step-form [steps]="steps" />
 
   <div class="flex flex-col gap-1">
-  <label class="text-sm font-medium">Tags</label>
-  <p-multiSelect
-    formControlName="tags"
-    [options]="tagOptions"
-    placeholder="Select tags"
-    styleClass="w-full"
+    <label class="text-sm font-medium">Tags</label>
+    <p-multiSelect
+      formControlName="tags"
+      [options]="tagOptions"
+      placeholder="Select tags"
+      styleClass="w-full"
+    />
+  </div>
+  <p-button
+    type="submit"
+    [label]="recipeId != null ? 'Update Recipe' : 'Create Recipe'"
+    [loading]="saving()"
   />
-</div>
-
-<p-button
-  type="submit"
-  [label]="recipeId != null ? 'Update Recipe' : 'Create Recipe'"
-  [loading]="saving()"
-/>
-
 </form>
