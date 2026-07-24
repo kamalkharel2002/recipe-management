@@ -2,11 +2,28 @@
   <label class="text-sm font-medium">Ingredients</label>
 
   @for (ingredientGroup of ingredients.controls; track $index) {
-    <div [formGroup]="asGroup(ingredientGroup)" class="flex gap-2 items-start">
-      <input pInputText formControlName="name" placeholder="Ingredient name" class="flex-1" />
-      <p-inputNumber formControlName="quantity" placeholder="Qty" [min]="0.1" class="w-full" inputStyleClass="w-full" />
-      <input pInputText formControlName="unit" placeholder="unit" class="w-24" />
-      <p-button icon="pi pi-trash" severity="danger" [text]="true" (onClick)="remove($index)" [disabled]="ingredients.length <= 1" />
+    <div [formGroup]="asGroup(ingredientGroup)" class="flex flex-col gap-1">
+      <div class="flex gap-2 items-start">
+        <div class="flex-1">
+          <input pInputText formControlName="name" placeholder="Ingredient name" class="w-full" />
+          @if (asGroup(ingredientGroup).get('name')?.invalid && asGroup(ingredientGroup).get('name')?.touched) {
+            <small class="text-red-500">Name is required.</small>
+          }
+        </div>
+        <div class="w-28">
+          <p-inputNumber formControlName="quantity" placeholder="Qty" [min]="0.1" class="w-full" inputStyleClass="w-full" />
+          @if (asGroup(ingredientGroup).get('quantity')?.invalid && asGroup(ingredientGroup).get('quantity')?.touched) {
+            <small class="text-red-500">Enter a valid quantity.</small>
+          }
+        </div>
+        <div class="w-24">
+          <input pInputText formControlName="unit" placeholder="unit" class="w-full" />
+          @if (asGroup(ingredientGroup).get('unit')?.invalid && asGroup(ingredientGroup).get('unit')?.touched) {
+            <small class="text-red-500">Unit is required.</small>
+          }
+        </div>
+        <p-button icon="pi pi-trash" severity="danger" [text]="true" (onClick)="remove($index)" [disabled]="ingredients.length <= 1" />
+      </div>
     </div>
   }
 

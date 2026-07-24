@@ -20,10 +20,8 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
         path: 'dashboard',
-        loadComponent: () =>
-          import('@layout/header/header.component').then(
-            (m) => m.HeaderComponent,
-          ),
+        loadChildren: () =>
+          import('@features/dashboard/dashboard.routes').then((m) => m.dashboardRoutes),
       },
       {
         path: 'recipes',

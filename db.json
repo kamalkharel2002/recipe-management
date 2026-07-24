@@ -79,6 +79,75 @@
         "cook"
       ],
       "id": 2
+    },
+    {
+      "title": "Chicken Curry",
+      "description": "A flavorful chicken curry cooked with onions, tomatoes, and aromatic spices.",
+      "cookTime": 60,
+      "servings": 2,
+      "imageUrl": "",
+      "tags": [
+        "Dinner"
+      ],
+      "ingredients": [
+        {
+          "name": "Chicken ",
+          "quantity": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "Onions",
+          "quantity": 2,
+          "unit": "Piece"
+        },
+        {
+          "name": "Tomato",
+          "quantity": 2,
+          "unit": "Piece"
+        }
+      ],
+      "steps": [
+        "Wash all",
+        "Saute the onions until golden",
+        "Add tomatoes and curry powder, then cook for a few minutes",
+        "Add chicken and simmer until fully cooked"
+      ],
+      "createdAt": "2026-07-24T05:48:46.632Z",
+      "id": 3
+    },
+    {
+      "title": "Veg Fried Rice",
+      "description": "A quick and tasty fried rice made with mixed vegetables and soy sauce.",
+      "cookTime": 20,
+      "servings": 2,
+      "imageUrl": "",
+      "tags": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "Cooked rice",
+          "quantity": 2,
+          "unit": "cup"
+        },
+        {
+          "name": "Mix vegetables",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "name": "Garlic",
+          "quantity": 2,
+          "unit": "cloves"
+        }
+      ],
+      "steps": [
+        "Heat oil and sauté the garlic until fragrant.",
+        "Add the mixed vegetables and cook for 3–4 minutes.",
+        "Stir in the cooked rice and soy sauce, then mix well and serve hot."
+      ],
+      "createdAt": "2026-07-24T05:50:45.797Z",
+      "id": 4
     }
   ],
   "tags": [
@@ -91,6 +160,11 @@
       "name": "vegetarian",
       "color": "#22c55e",
       "id": 2
+    },
+    {
+      "name": "Dinner",
+      "color": "#2291c5",
+      "id": 3
     }
   ]
 }

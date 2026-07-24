@@ -1,0 +1,32 @@
+@if (loading()) {
+  <div class="flex justify-center py-20">
+    <i class="pi pi-spin pi-spinner text-3xl text-neutral-400"></i>
+  </div>
+} @else if (summary(); as s) {
+  <div class="flex flex-col gap-8">
+    <div>
+      <h1 class="text-2xl font-bold text-neutral-900 app-dark:text-white">
+        Welcome back{{ authService.user()?.name ? ', ' + authService.user()!.name : '' }}
+      </h1>
+      <p class="text-neutral-500 mt-1">Here's what's cooking in your kitchen.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <app-summary-card label="Total Recipes" [value]="s.totalRecipes" icon="pi pi-book" color="green" />
+      <app-summary-card label="Total Tags" [value]="s.totalTags" icon="pi pi-tags" color="blue" />
+      <app-summary-card label="Avg. Cook Time" [value]="s.averageCookTime | cookTimeFormat" icon="pi pi-clock" color="amber" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-neutral-100 app-dark:border-neutral-800 bg-white app-dark:bg-neutral-900 p-5 shadow-sm">
+        <h2 class="font-semibold mb-4">Recently Added</h2>
+        <app-recent-recipes [recipes]="s.recentRecipes" />
+      </div>
+
+      <div class="rounded-2xl border border-neutral-100 app-dark:border-neutral-800 bg-white app-dark:bg-neutral-900 p-5 shadow-sm">
+        <h2 class="font-semibold mb-4">Recipes per Tag</h2>
+        <app-tag-distribution-chart [data]="s.recipesPerTag" />
+      </div>
+    </div>
+  </div>
+}
