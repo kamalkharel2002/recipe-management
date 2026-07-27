@@ -6,14 +6,16 @@ import { RecipeService } from '../../services/recipe.service';
 import { CookTimeFormatPipe } from '@shared/pipes/cook-time-format/cook-time-format.pipe';
 import { Recipe } from '../../models/recipe.model';
 
+import { RecipeImageComponent } from '@features/recipes/components/recipe-image/recipe-image.component';
+
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
-  imports: [RouterLink, ButtonModule, TagModule, CookTimeFormatPipe],
+  imports: [RouterLink, ButtonModule, TagModule, CookTimeFormatPipe, RecipeImageComponent],
   templateUrl: './recipe-detail.component.html',
 })
 export class RecipeDetailComponent implements OnInit {
-  @Input() id!: string; 
+  @Input() id!: string;
 
   recipe = signal<Recipe | null>(null);
   loading = signal(true);

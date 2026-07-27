@@ -1,0 +1,65 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF6EC"/>
+      <stop offset="100%" stop-color="#F3E7D3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+
+  <!-- Plate -->
+  <ellipse cx="200" cy="165" rx="130" ry="80" fill="#FFFFFF" stroke="#E5D9C3" stroke-width="3"/>
+  <ellipse cx="200" cy="165" rx="105" ry="62" fill="#FBF8F2" stroke="#E5D9C3" stroke-width="2"/>
+
+  <!-- Fork -->
+  <g transform="translate(60,95) rotate(-18)">
+    <rect x="0" y="0" width="6" height="70" rx="3" fill="#8C6D46"/>
+    <rect x="-8" y="0" width="4" height="22" rx="2" fill="#8C6D46"/>
+    <rect x="0" y="0" width="4" height="22" rx="2" fill="#8C6D46"/>
+    <rect x="8" y="0" width="4" height="22" rx="2" fill="#8C6D46"/>
+  </g>
+
+  <!-- Knife -->
+  <g transform="translate(330,95) rotate(18)">
+    <rect x="-3" y="0" width="6" height="70" rx="3" fill="#8C6D46"/>
+    <path d="M -3 0 L 8 -4 L 8 26 L -3 20 Z" fill="#C9C9C9"/>
+  </g>
+
+  <!-- Tomato slice -->
+  <circle cx="150" cy="150" r="26" fill="#E4572E"/>
+  <circle cx="150" cy="150" r="18" fill="#F2764B"/>
+  <g stroke="#E4572E" stroke-width="2">
+    <line x1="150" y1="132" x2="150" y2="168"/>
+    <line x1="132" y1="150" x2="168" y2="150"/>
+    <line x1="138" y1="138" x2="162" y2="162"/>
+    <line x1="162" y1="138" x2="138" y2="162"/>
+  </g>
+
+  <!-- Lettuce leaf -->
+  <path d="M 190 175 Q 205 145 235 155 Q 255 162 250 185 Q 235 200 210 195 Q 195 190 190 175 Z" fill="#7FB069"/>
+  <path d="M 195 178 Q 208 158 230 165" stroke="#628E4F" stroke-width="2" fill="none"/>
+
+  <!-- Bread slice -->
+  <g transform="translate(235,140)">
+    <path d="M 0 30 Q 0 0 30 0 Q 60 0 60 30 L 60 55 Q 30 65 0 55 Z" fill="#E3A857"/>
+    <path d="M 5 30 Q 5 8 30 8 Q 55 8 55 30" stroke="#C98A3E" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Herb sprig -->
+  <g transform="translate(150,195)">
+    <line x1="0" y1="0" x2="20" y2="-15" stroke="#5C8A3A" stroke-width="2"/>
+    <ellipse cx="6" cy="-8" rx="6" ry="3" fill="#6FA84A" transform="rotate(-30 6 -8)"/>
+    <ellipse cx="14" cy="-13" rx="6" ry="3" fill="#6FA84A" transform="rotate(-30 14 -13)"/>
+    <ellipse cx="20" cy="-16" rx="6" ry="3" fill="#6FA84A" transform="rotate(-15 20 -16)"/>
+  </g>
+
+  <!-- Steam swirls -->
+  <g stroke="#D9C9AE" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M 190 90 Q 185 75 195 65 Q 205 55 200 40"/>
+    <path d="M 215 90 Q 210 75 220 65 Q 230 55 225 40"/>
+  </g>
+
+  <!-- Bottom label area hint -->
+  <text x="200" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#B8A688" font-weight="600">No Image Available</text>
+</svg>

@@ -1,13 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, inject} from '@angular/core';
+import { Location } from '@angular/common';
 import { TagFormContainerComponent } from '../../containers/tag-form/tag-form.component';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-create-tag-page',
   standalone: true,
-  imports: [TagFormContainerComponent],
+  imports: [TagFormContainerComponent, ButtonModule],
   template: `
-    <h1 class="text-xl font-semibold mb-6">Create Tag</h1>
+     <div class="flex items-center gap-2 mb-6">
+        <p-button icon="pi pi-arrow-left" [text]="true" [rounded]="true" (onClick)="goBack()" />
+        <h1 class="text-xl font-semibold">Create Tag</h1>
+      </div>
     <app-tag-form-container />
   `,
 })
-export class CreateTagPageComponent {}
+export class CreateTagPageComponent {
+  private location = inject(Location);
+
+  goBack(): void{
+    this.location.back();
+  }
+}

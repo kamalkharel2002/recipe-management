@@ -3,7 +3,7 @@
     <label class="text-sm font-medium">Title</label>
     <input pInputText formControlName="title" />
     @if (form.get('title')?.invalid && form.get('title')?.touched) {
-      <small class="text-red-500">Title is required.</small>
+    <small class="text-red-500">Title is required.</small>
     }
   </div>
 
@@ -11,7 +11,7 @@
     <label class="text-sm font-medium">Description</label>
     <input pInputText formControlName="description" />
     @if (form.get('description')?.invalid && form.get('description')?.touched) {
-      <small class="text-red-500">Description is required.</small>
+    <small class="text-red-500">Description is required.</small>
     }
   </div>
 
@@ -20,14 +20,14 @@
       <label class="text-sm font-medium">Cook time (minutes)</label>
       <p-inputNumber formControlName="cookTime" [min]="1" />
       @if (form.get('cookTime')?.invalid && form.get('cookTime')?.touched) {
-        <small class="text-red-500">Enter a cook time of at least 1 minute.</small>
+      <small class="text-red-500">Enter a cook time of at least 1 minute.</small>
       }
     </div>
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium">Servings</label>
       <p-inputNumber formControlName="servings" [min]="1" />
       @if (form.get('servings')?.invalid && form.get('servings')?.touched) {
-        <small class="text-red-500">Enter at least 1 serving.</small>
+      <small class="text-red-500">Enter at least 1 serving.</small>
       }
     </div>
   </div>
@@ -35,18 +35,48 @@
   <app-ingredient-form [ingredients]="ingredients" />
   <app-step-form [steps]="steps" />
 
+  <div class="flex flex-col gap-2">
+    <label class="text-sm font-medium">Recipe Image</label>
+
+    @if (imagePreview()) {
+    <div
+      class="relative w-full h-48 rounded-xl overflow-hidden border border-neutral-200 app-dark:border-neutral-700 group">
+      <app-recipe-image [src]="imagePreview()" alt="Recipe preview" />
+      <button type="button" (click)="removeImage()"
+        class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors">
+        <i class="pi pi-times text-sm"></i>
+      </button>
+    </div>
+    } @else {
+    <p-fileUpload #fu name="image" accept="image/*" [maxFileSize]="2000000" mode="advanced" [multiple]="false"
+      [auto]="true" [customUpload]="true" (uploadHandler)="onImageSelect($event)" [pt]="{
+        root: { class: 'border-0! bg-transparent!' },
+        header: { class: 'hidden!' },
+        content: { class: 'border-2! border-dashed! border-neutral-200! app-dark:border-neutral-700! rounded-xl! p-8!' }
+      }">
+      <ng-template #empty>
+        <div class="flex flex-col items-center justify-center gap-3 py-8 cursor-pointer" (click)="fu.choose()">
+          <i class="pi pi-cloud-upload text-4xl text-neutral-400"></i>
+          <div class="text-center">
+            <p class="text-sm font-medium mt-0 mb-1">Drop an image here</p>
+            <p class="text-xs text-neutral-500 m-0">or click to browse</p>
+          </div>
+        </div>
+      </ng-template>
+    </p-fileUpload>
+    }
+
+    @if (imageError()) {
+    <small class="text-red-500">{{ imageError() }}</small>
+    }
+    <small class="text-neutral-500">JPG or PNG, up to 2MB.</small>
+  </div>
+
+
+
   <div class="flex flex-col gap-1">
     <label class="text-sm font-medium">Tags</label>
-    <p-multiSelect
-      formControlName="tags"
-      [options]="tagOptions"
-      placeholder="Select tags"
-      styleClass="w-full"
-    />
+    <p-multiSelect formControlName="tags" [options]="tagOptions" placeholder="Select tags" styleClass="w-full" />
   </div>
-  <p-button
-    type="submit"
-    [label]="recipeId != null ? 'Update Recipe' : 'Create Recipe'"
-    [loading]="saving()"
-  />
+  <p-button type="submit" [label]="recipeId != null ? 'Update Recipe' : 'Create Recipe'" [loading]="saving()" />
 </form>
