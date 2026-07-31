@@ -1,4 +1,5 @@
-<nav class="w-56 h-full border-r bg-white app-dark:bg-neutral-900 p-4">
+<!-- Desktop: permanent sidebar, hidden below the lg breakpoint -->
+<nav class="hidden lg:flex lg:flex-col w-56 h-full border-r bg-white app-dark:bg-neutral-900 app-dark:border-neutral-800 p-4">
   <ul class="flex flex-col gap-1">
     @for (link of links; track link.path) {
       <li>
@@ -14,3 +15,31 @@
     }
   </ul>
 </nav>
+
+<!-- Mobile: same links, inside a slide-in drawer triggered by the header's hamburger -->
+<p-drawer
+  [visible]="layout.mobileSidebarOpen()"
+  (visibleChange)="layout.setOpen($event)"
+  position="left"
+  styleClass="w-64!"
+>
+  <ng-template #header>
+    <span class="font-semibold">Recipe Manager</span>
+  </ng-template>
+
+  <ul class="flex flex-col gap-1">
+    @for (link of links; track link.path) {
+      <li>
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="bg-green-50 text-green-700 font-medium app-dark:bg-green-950"
+          class="flex items-center gap-2 px-3 py-2 rounded-md text-sm hover:bg-neutral-100 app-dark:hover:bg-neutral-800"
+          (click)="layout.close()"
+        >
+          <i [class]="link.icon"></i>
+          {{ link.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</p-drawer>
