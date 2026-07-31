@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { ThemeService } from '@core/services/theme.service';
+import { LayoutService } from '@core/services/layout.service';
 import { AuthService } from '@features/authentication/services/auth.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -11,10 +12,10 @@ import { Router } from '@angular/router';
   templateUrl: './header.component.html',
 })
 export class HeaderComponent {
-  constructor(
-    public theme: ThemeService,
-    private authService: AuthService,
-    private router: Router) {}
+  theme = inject(ThemeService);
+  layout = inject(LayoutService);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   logout(): void {
     this.authService.logout();
